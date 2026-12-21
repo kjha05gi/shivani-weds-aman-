@@ -4,7 +4,7 @@ const defaults = {
   weddingDate: "2027-01-18",
   ghanaDate: "16 January 2027",
   ghanaTime: "Time to be announced",
-  ghanaVenue: "Venue to be announced",
+  ghanaVenue: "Chungi Chowki",
   haldiDate: "17 January 2027",
   haldiTime: "11:00 AM onwards",
   haldiVenue: "Chungi Chowki",
