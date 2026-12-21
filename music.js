@@ -6,6 +6,7 @@ let customTrackUrl = "";
 let customTrackBlob = null;
 let htmlAudio = null;
 let ambientNodes = [];
+const defaultTrackUrl = "assets/music/sab-tera-instrumental.mp3";
 
 function openMusicDB() {
   return new Promise((resolve, reject) => {
@@ -61,7 +62,11 @@ function stopAmbient() {
 async function startCustomTrack() {
   if (!customTrackUrl) {
     customTrackBlob = await loadCustomTrack();
-    if (customTrackBlob) customTrackUrl = URL.createObjectURL(customTrackBlob);
+    if (customTrackBlob) {
+      customTrackUrl = URL.createObjectURL(customTrackBlob);
+    } else {
+      customTrackUrl = defaultTrackUrl;
+    }
   }
   if (!customTrackUrl) return false;
   if (!htmlAudio) {
