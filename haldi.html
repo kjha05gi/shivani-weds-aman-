@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haldi Ceremony | Shivani & Aman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=Italiana&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="ceremony-page haldi-page">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="ceremony-nav">
+      <a class="ceremony-brand" href="index.html">S <i>&</i> A</a>
+      <a class="back-link" href="index.html#details">← All ceremonies</a>
+    </header>
+    <main class="ceremony-main">
+      <div class="ceremony-motif" aria-hidden="true">☀</div>
+      <p class="eyebrow">The golden celebration</p>
+      <h1>Haldi</h1>
+      <p class="ceremony-subtitle">Let the haldi and blessings begin</p>
+      <div class="ceremony-date">
+        <span>Sunday</span><i></i><strong>17</strong><i></i><span>January 2027</span>
+      </div>
+      <div class="ceremony-info">
+        <article><span>Time</span><strong data-detail="haldiTime">11:00 AM onwards</strong></article>
+        <article><span>Venue</span><strong data-detail="haldiVenue">Chungi Chowki</strong></article>
+      </div>
+      <p class="ceremony-blessing">“हरि-पिघली होली, खुशियों की बरात”</p>
+      <a class="ceremony-next" href="index.html#details">Next celebration — Wedding <b>→</b></a>
+    </main>
+    <script>
+      try {
+        const data = JSON.parse(localStorage.getItem("shivani-aman-wedding") || "{}");
+        for (const element of document.querySelectorAll("[data-detail]")) {
+          if (data[element.dataset.detail]) element.textContent = data[element.dataset.detail];
+        }
+      } catch {}
+    </script>
+    <script src="music.js"></script>
+  </body>
+</html>

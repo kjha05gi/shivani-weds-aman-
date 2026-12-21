@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#120d0b" />
+    <title>Shivani & Aman | Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=Italiana&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="nav" aria-label="Main navigation">
+      <button class="brand" data-scroll="#home" aria-label="Back to top">
+        <span>S</span><i></i><span>A</span>
+      </button>
+      <div class="nav-actions">
+        <button class="music-button" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false">
+          <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="musicLabel">Music</span>
+        </button>
+        <button class="edit-button" id="openEditor" type="button" aria-controls="editor" aria-expanded="false">
+          <span class="edit-dot"></span>
+          Edit invitation
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <span class="hero-sticker sticker-om" aria-hidden="true">ॐ</span>
+        <span class="hero-sticker sticker-rings" aria-hidden="true">○♥○</span>
+        <div class="toran" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="hero-orb hero-orb-left" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-right" aria-hidden="true"></div>
+        <div class="arch">
+          <div class="arch-shine"></div>
+          <div class="couple-silhouette" aria-label="Bride and groom portrait illustration">
+            <div class="groom">
+              <div class="groom-head"><span class="hair"></span></div>
+              <div class="groom-neck"></div>
+              <div class="groom-body"></div>
+            </div>
+            <div class="bride">
+              <div class="veil"></div>
+              <div class="bride-head"><span class="hair"></span></div>
+              <div class="bride-neck"></div>
+              <div class="bride-dress"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">॥ श्री गणेशाय नमः ॥ <span>•</span> Together with their families</p>
+          <h1><span data-edit="brideName">Shivani</span><em>&</em><span data-edit="groomName">Aman</span></h1>
+          <p class="invite-line">invite you to celebrate their wedding</p>
+          <div class="date-lockup">
+            <span id="weekday">Monday</span>
+            <i></i>
+            <strong id="dateDay">18</strong>
+            <i></i>
+            <span id="dateMonth">January 2027</span>
+          </div>
+        </div>
+        <button class="scroll-cue" data-scroll="#details" aria-label="Scroll to details">
+          <span>Discover</span><i></i>
+        </button>
+      </section>
+
+      <section class="details" id="details">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Mangalmay</p>
+          <h2>Wedding festivities</h2>
+        </div>
+
+        <div class="countdown reveal" aria-label="Countdown to the wedding">
+          <div><strong id="days">00</strong><span>Days</span></div>
+          <div><strong id="hours">00</strong><span>Hours</span></div>
+          <div><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+
+        <div class="details-grid">
+          <a class="detail-card reveal" href="ghana-tai.html" aria-label="Open Ghana and Tai ceremony page">
+            <span class="card-number">01</span>
+            <div class="card-icon" aria-hidden="true">❀</div>
+            <p class="eyebrow">Ghana &amp; Tai</p>
+            <h3><span data-edit="ghanaDate">16 January 2027</span></h3>
+            <p data-edit="ghanaTime">Time to be announced</p>
+            <p data-edit="ghanaVenue">Venue to be announced</p>
+            <span class="card-link">View ceremony <b>→</b></span>
+          </a>
+          <a class="detail-card reveal" href="haldi.html" aria-label="Open Haldi ceremony page">
+            <span class="card-number">02</span>
+            <div class="card-icon" aria-hidden="true">☀</div>
+            <p class="eyebrow">Haldi Ceremony</p>
+            <h3><span data-edit="haldiDate">17 January 2027</span></h3>
+            <p data-edit="haldiTime">11:00 AM onwards</p>
+            <p data-edit="haldiVenue">Chungi Chowki</p>
+            <span class="card-link">View ceremony <b>→</b></span>
+          </a>
+          <article class="detail-card reveal">
+            <span class="card-number">03</span>
+            <div class="card-icon" aria-hidden="true">ॐ</div>
+            <p class="eyebrow">Shubh Vivaah</p>
+            <h3><span data-edit="ceremonyTime">Baraat 6:30 PM</span></h3>
+            <p data-edit="ceremonyName">Shree Ram Marriage Garden</p>
+            <p data-edit="venueAddress">Aadhartal</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="memory-gallery" id="memories">
+        <span class="wedding-sticker sticker-flower sticker-left" aria-hidden="true">❀</span>
+        <span class="wedding-sticker sticker-heart sticker-right" aria-hidden="true">♥</span>
+        <div class="section-heading reveal">
+          <p class="eyebrow">A glimpse of us</p>
+          <h2>Our memories</h2>
+        </div>
+        <button class="gallery-upload" id="galleryUpload" type="button">Choose photos from device</button>
+        <input class="gallery-file-input" id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple />
+        <div class="photo-grid" id="photoGrid">
+          <div class="photo-slot reveal" data-photo="photo1">
+            <input type="file" accept="image/*" aria-label="Add first photo" />
+            <div class="photo-placeholder"><span>Drop photo here</span><small>or click to browse</small></div>
+            <button type="button" class="remove-photo" aria-label="Remove photo">×</button>
+          </div>
+          <div class="photo-slot reveal" data-photo="photo2">
+            <input type="file" accept="image/*" aria-label="Add second photo" />
+            <div class="photo-placeholder"><span>Drop photo here</span><small>or click to browse</small></div>
+            <button type="button" class="remove-photo" aria-label="Remove photo">×</button>
+          </div>
+          <div class="photo-slot reveal" data-photo="photo3">
+            <input type="file" accept="image/*" aria-label="Add third photo" />
+            <div class="photo-placeholder"><span>Drop photo here</span><small>or click to browse</small></div>
+            <button type="button" class="remove-photo" aria-label="Remove photo">×</button>
+          </div>
+          <div class="photo-slot reveal" data-photo="photo4">
+            <input type="file" accept="image/*" aria-label="Add fourth photo" />
+            <div class="photo-placeholder"><span>Drop photo here</span><small>or click to browse</small></div>
+            <button type="button" class="remove-photo" aria-label="Remove photo">×</button>
+          </div>
+          <div class="photo-slot reveal" data-photo="photo5">
+            <input type="file" accept="image/*" aria-label="Add fifth photo" />
+            <div class="photo-placeholder"><span>Drop photo here</span><small>or click to browse</small></div>
+            <button type="button" class="remove-photo" aria-label="Remove photo">×</button>
+          </div>
+          <div class="photo-slot reveal" data-photo="photo6">
+            <input type="file" accept="image/*" aria-label="Add sixth photo" />
+            <div class="photo-placeholder"><span>Drop photo here</span><small>or click to browse</small></div>
+            <button type="button" class="remove-photo" aria-label="Remove photo">×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="story">
+        <div class="story-frame reveal">
+          <div class="mandala" aria-hidden="true"></div>
+          <div class="story-monogram"><span>S</span><i>&</i><span>A</span></div>
+          <p class="eyebrow">आप सादर आमंत्रित हैं</p>
+          <blockquote data-edit="welcomeText">“Jab se jude hain do dil, zindagi rangin ho gayi.”</blockquote>
+          <p class="story-couplets">सात फेरों के सात वचन • एक पवित्र बंधन • एक साथ हर राह</p>
+        </div>
+      </section>
+
+      <section class="rsvp" id="rsvp">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Kindly respond</p>
+          <h2>Join our celebration</h2>
+        </div>
+        <form class="rsvp-form reveal" id="rsvpForm">
+          <label>
+            <span>Your name</span>
+            <input name="name" autocomplete="name" required placeholder="Enter your name" />
+          </label>
+          <label>
+            <span>Will you attend?</span>
+            <select name="attendance" required>
+              <option value="" disabled selected>Select response</option>
+              <option>Joyfully accepts</option>
+              <option>Regretfully declines</option>
+            </select>
+          </label>
+          <label>
+            <span>Number of guests</span>
+            <select name="guests">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+            </select>
+          </label>
+          <button type="submit" class="submit-button">Send response <i>→</i></button>
+          <p class="form-success" id="formSuccess" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Shivani & Aman</p>
+      <span id="footerDate">18 · 01 · 2027</span>
+    </footer>
+
+    <aside class="editor" id="editor" aria-hidden="true">
+      <div class="editor-header">
+        <div>
+          <p class="eyebrow">Invitation studio</p>
+          <h2>Edit details</h2>
+        </div>
+        <button id="closeEditor" type="button" aria-label="Close editor">×</button>
+      </div>
+      <form id="editorForm">
+        <label><span>Bride's name</span><input name="brideName" value="Shivani" /></label>
+        <label><span>Groom's name</span><input name="groomName" value="Aman" /></label>
+        <label><span>Wedding date</span><input name="weddingDate" type="date" value="2027-01-18" /></label>
+        <label><span>Ghana &amp; Tai date</span><input name="ghanaDate" value="16 January 2027" /></label>
+        <label><span>Ghana &amp; Tai time</span><input name="ghanaTime" value="Time to be announced" /></label>
+        <label><span>Ghana &amp; Tai venue</span><input name="ghanaVenue" value="Venue to be announced" /></label>
+        <label><span>Haldi date</span><input name="haldiDate" value="17 January 2027" /></label>
+        <label><span>Haldi time</span><input name="haldiTime" value="11:00 AM onwards" /></label>
+        <label><span>Haldi venue</span><input name="haldiVenue" value="Chungi Chowki" /></label>
+        <label><span>Ceremony & baraat time</span><input name="ceremonyTime" value="Baraat 6:30 PM" /></label>
+        <label><span>Wedding venue</span><input name="ceremonyName" value="Shree Ram Marriage Garden" /></label>
+        <label><span>Venue address</span><input name="venueAddress" value="Aadhartal" /></label>
+        <label><span>Welcome quote</span><textarea name="welcomeText" rows="3">“Jab se jude hain do dil, zindagi rangin ho gayi.”</textarea></label>
+        <label><span>Background music</span><input id="musicFile" type="file" accept="audio/*" /></label>
+        <div class="editor-actions">
+          <button type="button" id="resetEditor" class="reset-button">Reset</button>
+          <button type="submit" class="save-button">Save invitation</button>
+        </div>
+      </form>
+    </aside>
+    <div class="editor-backdrop" id="editorBackdrop"></div>
+
+    <script src="script.js"></script>
+    <script src="music.js"></script>
+  </body>
+</html>
