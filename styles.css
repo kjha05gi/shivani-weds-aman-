@@ -47,6 +47,15 @@ button { cursor: pointer; }
   100%{transform:translate3d(20px,112vh,0) rotate(420deg)}
 }
 @keyframes sparkPulse { 0%,100%{opacity:.12;transform:scale(.7) rotate(0)} 50%{opacity:.82;transform:scale(1.2) rotate(90deg)} }
+.music-welcome { position:fixed; z-index:100; inset:0; display:grid; place-items:center; padding:20px; background:rgba(18,12,9,.72); backdrop-filter:blur(14px); transition:opacity .65s ease,visibility .65s ease; }
+.music-welcome.closing { opacity:0; visibility:hidden; }
+.music-welcome-card { width:min(420px,92vw); min-height:330px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:1px solid rgba(220,190,126,.58); background:linear-gradient(145deg,#2b1a16,#18100d); color:white; box-shadow:0 30px 90px rgba(0,0,0,.45); }
+.music-welcome-symbol { width:64px; height:64px; display:grid; place-items:center; margin-bottom:18px; border:1px solid rgba(220,190,126,.55); border-radius:50%; color:#dec67f; font-size:24px; animation:sparkPulse 3s ease-in-out infinite; }
+.music-welcome-card p { margin:0 0 8px; color:#dec67f; font-size:9px; text-transform:uppercase; letter-spacing:.22em; }
+.music-welcome-card h2 { max-width:320px; margin:0 30px 28px; font-family:"Cormorant Garamond",serif; font-size:38px; font-weight:400; }
+.music-welcome-card button { min-width:220px; height:52px; border:1px solid #c7a86d; background:#c7a86d; color:#24140f; font-size:9px; text-transform:uppercase; letter-spacing:.16em; transition:.3s; }
+.music-welcome-card button:hover { background:transparent; color:#e8d39e; }
+.music-welcome-card button span { margin-left:8px; font-size:16px; }
 
 .nav {
   position: absolute;

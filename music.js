@@ -231,9 +231,36 @@ function bindMusicToggle() {
   });
 }
 
+function createMusicWelcome() {
+  if (sessionStorage.getItem("shivani-aman-welcome-opened") === "yes") return;
+  if (localStorage.getItem(musicSettingKey) === "paused") return;
+  if (document.querySelector("#musicWelcome")) return;
+
+  const welcome = document.createElement("div");
+  welcome.id = "musicWelcome";
+  welcome.className = "music-welcome";
+  welcome.innerHTML = `
+    <div class="music-welcome-card" role="dialog" aria-modal="true" aria-label="Play wedding music">
+      <span class="music-welcome-symbol" aria-hidden="true">ॐ</span>
+      <p>Shivani &amp; Aman</p>
+      <h2>Welcome to our celebration</h2>
+      <button type="button" id="enterWithMusic">Play music &amp; enter <span>♪</span></button>
+    </div>
+  `;
+  document.body.appendChild(welcome);
+
+  document.querySelector("#enterWithMusic").addEventListener("click", async () => {
+    await playMusic();
+    sessionStorage.setItem("shivani-aman-welcome-opened", "yes");
+    welcome.classList.add("closing");
+    setTimeout(() => welcome.remove(), 650);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   bindPageNavigation();
   bindMusicToggle();
+  createMusicWelcome();
   window.addEventListener("popstate", () => {
     loadPage(window.location.pathname + window.location.hash).catch(() => {
       window.location.reload();
