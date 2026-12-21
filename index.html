@@ -21,10 +21,6 @@
           <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           <span id="musicLabel">Music</span>
         </button>
-        <button class="edit-button" id="openEditor" type="button" aria-controls="editor" aria-expanded="false">
-          <span class="edit-dot"></span>
-          Edit invitation
-        </button>
       </div>
     </header>
 
@@ -204,37 +200,6 @@
       <p>Shivani & Aman</p>
       <span id="footerDate">18 · 01 · 2027</span>
     </footer>
-
-    <aside class="editor" id="editor" aria-hidden="true">
-      <div class="editor-header">
-        <div>
-          <p class="eyebrow">Invitation studio</p>
-          <h2>Edit details</h2>
-        </div>
-        <button id="closeEditor" type="button" aria-label="Close editor">×</button>
-      </div>
-      <form id="editorForm">
-        <label><span>Bride's name</span><input name="brideName" value="Shivani" /></label>
-        <label><span>Groom's name</span><input name="groomName" value="Aman" /></label>
-        <label><span>Wedding date</span><input name="weddingDate" type="date" value="2027-01-18" /></label>
-        <label><span>Ghana &amp; Tai date</span><input name="ghanaDate" value="16 January 2027" /></label>
-        <label><span>Ghana &amp; Tai time</span><input name="ghanaTime" value="Time to be announced" /></label>
-        <label><span>Ghana &amp; Tai venue</span><input name="ghanaVenue" value="Venue to be announced" /></label>
-        <label><span>Haldi date</span><input name="haldiDate" value="17 January 2027" /></label>
-        <label><span>Haldi time</span><input name="haldiTime" value="11:00 AM onwards" /></label>
-        <label><span>Haldi venue</span><input name="haldiVenue" value="Chungi Chowki" /></label>
-        <label><span>Ceremony & baraat time</span><input name="ceremonyTime" value="Baraat 6:30 PM" /></label>
-        <label><span>Wedding venue</span><input name="ceremonyName" value="Shree Ram Marriage Garden" /></label>
-        <label><span>Venue address</span><input name="venueAddress" value="Aadhartal" /></label>
-        <label><span>Welcome quote</span><textarea name="welcomeText" rows="3">“Jab se jude hain do dil, zindagi rangin ho gayi.”</textarea></label>
-        <label><span>Background music</span><input id="musicFile" type="file" accept="audio/*" /></label>
-        <div class="editor-actions">
-          <button type="button" id="resetEditor" class="reset-button">Reset</button>
-          <button type="submit" class="save-button">Save invitation</button>
-        </div>
-      </form>
-    </aside>
-    <div class="editor-backdrop" id="editorBackdrop"></div>
 
     <script src="script.js"></script>
     <script src="music.js"></script>

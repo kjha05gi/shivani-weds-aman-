@@ -17,36 +17,6 @@ const defaults = {
 const storageKey = "shivani-aman-wedding";
 let invitation = { ...defaults, ...JSON.parse(localStorage.getItem(storageKey) || "{}") };
 
-const editor = document.querySelector("#editor");
-const backdrop = document.querySelector("#editorBackdrop");
-const editorForm = document.querySelector("#editorForm");
-const openEditor = document.querySelector("#openEditor");
-
-function openEditorPanel() {
-  editor.classList.add("open");
-  backdrop.classList.add("open");
-  editor.setAttribute("aria-hidden", "false");
-  openEditor.setAttribute("aria-expanded", "true");
-  document.body.style.overflow = "hidden";
-  editor.querySelector("input").focus();
-}
-
-function closeEditorPanel() {
-  editor.classList.remove("open");
-  backdrop.classList.remove("open");
-  editor.setAttribute("aria-hidden", "true");
-  openEditor.setAttribute("aria-expanded", "false");
-  document.body.style.overflow = "";
-  openEditor.focus();
-}
-
-openEditor.addEventListener("click", openEditorPanel);
-document.querySelector("#closeEditor").addEventListener("click", closeEditorPanel);
-backdrop.addEventListener("click", closeEditorPanel);
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && editor.classList.contains("open")) closeEditorPanel();
-});
-
 function formatDate(dateString) {
   const date = new Date(`${dateString}T12:00:00`);
   if (Number.isNaN(date.getTime())) return null;
@@ -67,9 +37,6 @@ function applyInvitation() {
     document.querySelector("#footerDate").textContent = `${String(date.getDate()).padStart(2, "0")} · ${String(date.getMonth() + 1).padStart(2, "0")} · ${date.getFullYear()}`;
   }
 
-  Object.entries(invitation).forEach(([key, value]) => {
-    if (editorForm.elements[key]) editorForm.elements[key].value = value;
-  });
   document.title = `${invitation.brideName} & ${invitation.groomName} | Wedding Invitation`;
   updateCountdown();
 }
@@ -88,21 +55,6 @@ function updateCountdown() {
   document.querySelector("#minutes").textContent = String(minutes).padStart(2, "0");
   document.querySelector("#seconds").textContent = String(seconds).padStart(2, "0");
 }
-
-editorForm.addEventListener("submit", event => {
-  event.preventDefault();
-  const formData = new FormData(editorForm);
-  invitation = Object.fromEntries(formData.entries());
-  localStorage.setItem(storageKey, JSON.stringify(invitation));
-  applyInvitation();
-  closeEditorPanel();
-});
-
-document.querySelector("#resetEditor").addEventListener("click", () => {
-  invitation = { ...defaults };
-  localStorage.removeItem(storageKey);
-  applyInvitation();
-});
 
 document.querySelectorAll("[data-scroll]").forEach(button => {
   button.addEventListener("click", () => {
