@@ -162,3 +162,15 @@ document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(e
 
 applyInvitation();
 setInterval(updateCountdown, 1000);
+
+const cinematicTargets = document.querySelectorAll(".arch, .hero-copy, .story-frame");
+window.addEventListener("pointermove", event => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const x = (event.clientX / window.innerWidth - 0.5) * 12;
+  const y = (event.clientY / window.innerHeight - 0.5) * 8;
+  cinematicTargets.forEach((target, index) => {
+    const strength = index === 0 ? 1 : 0.45;
+    target.style.setProperty("--parallax-x", `${x * strength}px`);
+    target.style.setProperty("--parallax-y", `${y * strength}px`);
+  });
+});
