@@ -8,7 +8,7 @@ const defaults = {
   haldiDate: "17 January 2027",
   haldiTime: "11:00 AM onwards",
   haldiVenue: "Chungi Chowki",
-  ceremonyTime: "Baraat 6:30 PM",
+  ceremonyTime: "Baraat 7:30 PM onwards",
   ceremonyName: "Shree Ram Marriage Garden",
   venueAddress: "Aadhartal",
   welcomeText: "“Jab se jude hain do dil, zindagi rangin ho gayi.”"
@@ -69,93 +69,6 @@ document.querySelector("#rsvpForm").addEventListener("submit", event => {
   const success = document.querySelector("#formSuccess");
   success.textContent = `Thank you, ${name}. Your response has been received.`;
   form.reset();
-});
-
-const photoStorageKey = "shivani-aman-wedding-photos";
-const defaultPhotos = {
-  photo1: "assets/photos/IMG-20261221-WA0010.jpg",
-  photo2: "assets/photos/IMG-20261221-WA0011.jpg",
-  photo3: "assets/photos/IMG-20261221-WA0012.jpg",
-  photo4: "assets/photos/IMG-20261221-WA0014.jpg",
-  photo5: "assets/photos/IMG-20261221-WA0015.jpg",
-  photo6: "assets/photos/IMG-20261221-WA0019.jpg"
-};
-let savedPhotos = { ...defaultPhotos };
-try {
-  const storedPhotos = JSON.parse(localStorage.getItem(photoStorageKey) || "{}");
-  savedPhotos = { ...defaultPhotos, ...storedPhotos };
-} catch {
-  savedPhotos = { ...defaultPhotos };
-}
-
-function setPhoto(slot, dataUrl) {
-  const key = slot.dataset.photo;
-  slot.style.backgroundImage = `url("${dataUrl}")`;
-  slot.classList.add("has-photo");
-  savedPhotos[key] = dataUrl;
-  try {
-    localStorage.setItem(photoStorageKey, JSON.stringify(savedPhotos));
-  } catch {
-    // Large images may exceed browser storage; keep them for this page session.
-  }
-}
-
-document.querySelectorAll(".photo-slot").forEach(slot => {
-  const input = slot.querySelector("input");
-  const saved = savedPhotos[slot.dataset.photo];
-  if (saved) setPhoto(slot, saved);
-
-  input.addEventListener("change", () => {
-    const file = input.files[0];
-    if (!file || !file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => setPhoto(slot, reader.result);
-    reader.readAsDataURL(file);
-  });
-
-  slot.addEventListener("dragover", event => {
-    event.preventDefault();
-    slot.classList.add("dragging");
-  });
-  slot.addEventListener("dragleave", () => slot.classList.remove("dragging"));
-  slot.addEventListener("drop", event => {
-    event.preventDefault();
-    slot.classList.remove("dragging");
-    const file = event.dataTransfer.files[0];
-    if (!file || !file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => setPhoto(slot, reader.result);
-    reader.readAsDataURL(file);
-  });
-
-  slot.querySelector(".remove-photo").addEventListener("click", event => {
-    event.stopPropagation();
-    delete savedPhotos[slot.dataset.photo];
-    slot.style.backgroundImage = "";
-    slot.classList.remove("has-photo");
-    input.value = "";
-    try {
-      localStorage.setItem(photoStorageKey, JSON.stringify(savedPhotos));
-    } catch {
-      localStorage.removeItem(photoStorageKey);
-    }
-  });
-
-  slot.querySelector(".photo-placeholder").addEventListener("click", () => input.click());
-});
-
-const galleryUpload = document.querySelector("#galleryUpload");
-const galleryFiles = document.querySelector("#galleryFiles");
-galleryUpload.addEventListener("click", () => galleryFiles.click());
-galleryFiles.addEventListener("change", () => {
-  const slots = [...document.querySelectorAll(".photo-slot")];
-  [...galleryFiles.files].slice(0, slots.length).forEach((file, index) => {
-    if (!file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => setPhoto(slots[index], reader.result);
-    reader.readAsDataURL(file);
-  });
-  galleryFiles.value = "";
 });
 
 const revealObserver = new IntersectionObserver(entries => {
