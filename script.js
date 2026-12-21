@@ -72,11 +72,20 @@ document.querySelector("#rsvpForm").addEventListener("submit", event => {
 });
 
 const photoStorageKey = "shivani-aman-wedding-photos";
-let savedPhotos = {};
+const defaultPhotos = {
+  photo1: "assets/photos/IMG-20261221-WA0010.jpg",
+  photo2: "assets/photos/IMG-20261221-WA0011.jpg",
+  photo3: "assets/photos/IMG-20261221-WA0012.jpg",
+  photo4: "assets/photos/IMG-20261221-WA0014.jpg",
+  photo5: "assets/photos/IMG-20261221-WA0015.jpg",
+  photo6: "assets/photos/IMG-20261221-WA0019.jpg"
+};
+let savedPhotos = { ...defaultPhotos };
 try {
-  savedPhotos = JSON.parse(localStorage.getItem(photoStorageKey) || "{}");
+  const storedPhotos = JSON.parse(localStorage.getItem(photoStorageKey) || "{}");
+  savedPhotos = { ...defaultPhotos, ...storedPhotos };
 } catch {
-  savedPhotos = {};
+  savedPhotos = { ...defaultPhotos };
 }
 
 function setPhoto(slot, dataUrl) {
