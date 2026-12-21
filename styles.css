@@ -304,6 +304,7 @@ button { cursor: pointer; }
 .detail-card .eyebrow { color:#98784b; margin-bottom:10px; }
 .detail-card h3 { margin:0 0 14px; font-family:"Italiana",serif; font-size:42px; font-weight:400; }
 .detail-card p:not(.eyebrow) { margin:3px 20px; color:#665e52; font-family:"Cormorant Garamond",serif; font-size:16px; }
+.wedding-date-line { color:var(--wine) !important; font-family:"DM Sans",sans-serif !important; font-size:10px !important; text-transform:uppercase; letter-spacing:.16em; }
 .detail-card { color:inherit; text-decoration:none; }
 .card-link { margin-top:18px; color:var(--wine); font-size:9px; text-transform:uppercase; letter-spacing:.16em; }
 .card-link b { display:inline-block; margin-left:7px; transition:.3s; }
